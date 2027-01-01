@@ -1,19 +1,23 @@
 import * as T from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { buildSeat } from './model.js';
 
 const features = [
-  {name:'Ergonomic seating', headline:'COMFORT, RECONSIDERED.', text:'The shaped seat and backrest are designed to support a comfortable sitting position during everyday journeys.', point:[0,1.72,.45], eye:[-6,5,8]},
-  {name:'Foldable stick table', headline:'YOUR SPACE. YOUR TABLE.', text:'A side-mounted folding surface provides a place for snacks, a phone and small belongings. Fold it away to open the space beside the seat.', point:[-3.1,2.65,1.05], eye:[-9,5,7]},
-  {name:'USB / electrical panel', headline:'POWER FOR THE JOURNEY.', text:'The prototype represents a USB and electrical outlet concept for charging compatible devices. Electrical infrastructure would require development and testing.', point:[2,2.8,.9], eye:[8,5,8]},
-  {name:'Under-seat storage', headline:'EVERYTHING IN ITS PLACE.', text:'A flexible string pocket at the front of the seat helps keep personal belongings together and within reach.', point:[0,.8,2], eye:[-4,3,8]},
-  {name:'Neck and head support', headline:'SUPPORT THROUGH THE JOURNEY.', text:'The upper support is intended to make the seated position more comfortable by providing a place to rest the head and neck.', point:[0,5.4,-1.05], eye:[-5,6,7]},
-  {name:'Air channel', headline:'A BREATH OF FRESH DESIGN.', text:'The straw channel represents an air circulation idea in the upper side of the prototype. Its airflow performance remains to be developed and tested.', point:[2.15,4.8,-1.6], eye:[7,6,5]}
+  {name:'Ergonomik oturma', text:'Biçimlendirilmiş oturma alanı ve sırtlık, günlük yolculuklarda rahat bir oturuş sağlamayı amaçlıyor.', point:[0,1.72,.45], eye:[-6,5,8]},
+  {name:'Katlanır çubuk masa', text:'Yana monte edilen katlanır yüzey; atıştırmalıklar, telefon ve küçük eşyalar için yer sunuyor. Kullanılmadığında katlanarak yan alanı boşaltıyor.', point:[-3.1,2.65,1.05], eye:[-9,5,7]},
+  {name:'USB ve elektrik paneli', text:'Prototip, uyumlu cihazları şarj etmeye yönelik USB ve priz fikrini gösteriyor. Elektrik altyapısının geliştirilmesi ve test edilmesi gerekir.', point:[2,2.8,.9], eye:[8,5,8]},
+  {name:'Koltuk altı eşya alanı', text:'Koltuk önündeki esnek ip cep, kişisel eşyaları bir arada ve kolayca ulaşılabilecek yerde tutmaya yardımcı oluyor.', point:[0,.8,2], eye:[-4,3,8]},
+  {name:'Boyun ve baş desteği', text:'Üst destek bölümü, baş ve boyun için yaslanma alanı sunarak oturuşu daha rahat hâle getirmeyi amaçlıyor.', point:[0,5.4,-1.05], eye:[-5,6,7]},
+  {name:'Hava kanalı', text:'Prototipin üst yanındaki pipet kanalı, hava dolaşımı fikrini temsil ediyor. Hava akışının geliştirilmesi ve test edilmesi gerekiyor.', point:[2.15,4.8,-1.6], eye:[7,6,5]}
 ];
 const pad = n => String(n+1).padStart(2,'0');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
+const gltfLoader=new GLTFLoader();
+let seatAssetPromise;
+const loadSeatAsset=()=>seatAssetPromise??=(gltfLoader.loadAsync('./models/karton-koltuk.glb').then(gltf=>gltf.scene));
 let detail, selected = 0, folded = false, showLabels = false;
 
 function makeViewer(el, isDetail=false) {
@@ -24,7 +28,7 @@ function makeViewer(el, isDetail=false) {
     fallback.alt='Illustration of the supplied seat model';fallback.className='static-fallback';
     el.append(fallback);
     const msg = document.querySelector('.webgl-message'); msg.hidden=false;
-    msg.textContent='Static model view · 3D controls require WebGL';
+    msg.textContent='Sabit model görünümü · 3B kontroller için WebGL gerekir';
     return null;
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
@@ -40,7 +44,36 @@ function makeViewer(el, isDetail=false) {
   Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9});
   key.shadow.bias=-.0005; scene.add(key);
   const rim=new T.DirectionalLight(0xd9dfe3,1.35);rim.position.set(-7,7,-7);scene.add(rim);
-  const seat=buildSeat(scene);
+  const modelRoot=new T.Group();scene.add(modelRoot);
+  const seat=buildSeat(modelRoot);
+  const originalMaterials=new Map();let glbModel=null,glbDesk=null;
+  function setFeatureHighlight(index){
+    if(!glbModel)return;
+    for(const [mesh,material] of originalMaterials)mesh.material=material;
+    const point=new T.Vector3(...features[index].point),radii=[2.05,2.0,1.15,1.35,2.05,1.45];
+    glbModel.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      const box=new T.Box3().setFromObject(mesh),center=box.getCenter(new T.Vector3());
+      if(center.distanceTo(point)>radii[index])return;
+      const tint=m=>{const copy=m.clone();if(copy.emissive){copy.emissive.set(0x19a85c);copy.emissiveIntensity=.32}return copy};
+      mesh.material=Array.isArray(mesh.material)?mesh.material.map(tint):tint(mesh.material);
+    });
+  }
+  loadSeatAsset().then(source=>{
+    glbModel=source.clone(true);glbModel.traverse(mesh=>{if(mesh.isMesh){mesh.material=Array.isArray(mesh.material)?mesh.material.map(m=>m.clone()):mesh.material.clone();originalMaterials.set(mesh,mesh.material)}});
+    glbModel.updateMatrixWorld(true);
+    for(const child of [...glbModel.children]){const bounds=new T.Box3().setFromObject(child),size=bounds.getSize(new T.Vector3());if((size.x>7||size.z>6.5)&&size.y<1)glbModel.remove(child)}
+    glbModel.updateMatrixWorld(true);
+    const deskParts=[];
+    glbModel.traverse(mesh=>{if(!mesh.isMesh)return;const b=new T.Box3().setFromObject(mesh),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());if(c.x>-3.95&&c.x<-1.05&&c.y>2.25&&c.y<2.95&&c.z>.05&&c.z<3.25&&s.y<.55)deskParts.push(mesh)});
+    if(deskParts.length){glbDesk=new T.Group();glbDesk.position.set(-2.4,2.56,0);glbModel.add(glbDesk);deskParts.forEach(mesh=>glbDesk.attach(mesh))}
+    modelRoot.traverse(node=>{if(node.isMesh){node.geometry?.dispose();for(const material of (Array.isArray(node.material)?node.material:[node.material])){for(const value of Object.values(material||{}))if(value?.isTexture)value.dispose();material?.dispose()}}});
+    modelRoot.clear();modelRoot.add(glbModel);
+    seat.labels.length=0;
+    if(isDetail)setFeatureHighlight(selected);
+    renderSoon();
+    if(!isDetail)shots();
+  }).catch(error=>console.error('Koltuk GLB yüklenemedi:',error));
   seat.labels.forEach(l=>l.visible=false);
   const floor=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.24}));
   floor.rotation.x=-Math.PI/2; floor.position.y=-.025; floor.receiveShadow=true;scene.add(floor);
@@ -100,11 +133,22 @@ function makeViewer(el, isDetail=false) {
       if(camera.position.distanceTo(positionGoal)<.015){targetGoal=null;positionGoal=null}
       else moving=true;
     }
-    if(isDetail){const nextFold=foldValue+(Number(folded)-foldValue)*.12;moving=moving||Math.abs(nextFold-foldValue)>.002;foldValue=nextFold;seat.desk.rotation.z=foldValue*Math.PI/2;seat.desk.position.x=-2.4-foldValue*.3}
+    if(isDetail){const nextFold=foldValue+(Number(folded)-foldValue)*.12;moving=moving||Math.abs(nextFold-foldValue)>.002;foldValue=nextFold;if(glbDesk){glbDesk.rotation.z=foldValue*Math.PI/2;glbDesk.position.x=-2.4-foldValue*.3}else if(!glbModel){seat.desk.rotation.z=foldValue*Math.PI/2;seat.desk.position.x=-2.4-foldValue*.3}}
     moving=moving||controls.autoRotate;
     controls.update();renderer.render(scene,camera);
     if(isDetail){
       const w=el.clientWidth,h=el.clientHeight;
+      const activePoint=new T.Vector3(...features[selected].point).project(camera);
+      const callout=$('#callout-label'),lineSvg=$('#callout-lines');
+      if(activePoint.z<=1&&Math.abs(activePoint.x)<=1.1&&Math.abs(activePoint.y)<=1.1){
+        const x=(activePoint.x*.5+.5)*w,y=(-activePoint.y*.5+.5)*h;
+        const right=x<w*.58,anchorX=right?Math.min(w-18,x+Math.min(150,w*.24)):Math.max(18,x-Math.min(150,w*.24));
+        const anchorY=Math.max(30,Math.min(h-30,y-42));
+        lineSvg.setAttribute('viewBox','0 0 '+w+' '+h);
+        lineSvg.innerHTML='<path d="M '+x+' '+y+' L '+anchorX+' '+anchorY+'"/><circle cx="'+x+'" cy="'+y+'" r="3"/>';
+        callout.textContent=features[selected].name;
+        callout.style.left=(right?anchorX:Math.max(12,anchorX-145))+'px';callout.style.top=anchorY+'px';
+      }else{lineSvg.innerHTML='';callout.textContent=''}
       all('.hotspot').forEach((b,i)=>{
         const p=new T.Vector3(...features[i].point).project(camera);
         b.style.left=(p.x*.5+.5)*w+'px';b.style.top=(-p.y*.5+.5)*h+'px';
@@ -117,14 +161,14 @@ function makeViewer(el, isDetail=false) {
   function shots(){
     const shotCamera=new T.PerspectiveCamera(35,1.65,.1,100);
     const entries={
-      full:{target:[-.3,2.8,0],offset:[-8,4.8,13],labels:false},
-      prototype:{target:[-.2,2.8,0],offset:[8,4.5,13],labels:true},
-      0:{target:[0,2.1,0],offset:[-7,5,9]},
-      1:{target:[-2.4,2.5,.7],offset:[-6,4.2,7]},
-      2:{target:[1.8,2.5,.6],offset:[5,4,7]},
-      3:{target:[0,1,1.8],offset:[-4,2.4,6]},
-      4:{target:[0,5,-1],offset:[-5,2,7]},
-      5:{target:[1.8,4.7,-1.4],offset:[5,2,7]}
+      full:{target:[-.3,2.8,0],offset:[-6.7,3.9,10.5],labels:false},
+      prototype:{target:[-.2,2.8,0],offset:[6.7,3.8,10.5],labels:true},
+      0:{target:[-.15,2.45,.1],offset:[-4.3,2.6,6.1]},
+      1:{target:[-2.25,2.45,.85],offset:[-3.5,2.5,4.7]},
+      2:{target:[2,2.72,.9],offset:[3.15,2,3.45]},
+      3:{target:[0,1.05,1.9],offset:[-2.65,1.6,3.55]},
+      4:{target:[0,5.55,-1.35],offset:[-2.55,1.5,3.65]},
+      5:{target:[2.2,5.05,-1.1],offset:[3.05,1.5,3.75]}
     };
     const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio();
     const bg=scene.background;floor.visible=false;
@@ -132,16 +176,17 @@ function makeViewer(el, isDetail=false) {
     scene.background=new T.Color(0x292823);
     for(const [key,entry] of Object.entries(entries)){
       seat.labels.forEach(l=>l.visible=!!entry.labels);
+      if(glbModel&&/^\d$/.test(key))setFeatureHighlight(Number(key));else if(glbModel)for(const [mesh,mat] of originalMaterials)mesh.material=mat;
       const target=new T.Vector3(...entry.target);
       shotCamera.position.copy(target).add(new T.Vector3(...entry.offset));shotCamera.lookAt(target);
       renderer.render(scene,shotCamera);
       const url=renderer.domElement.toDataURL('image/jpeg',.89);
       all('[data-shot="'+key+'"]').forEach(img=>img.src=url);
     }
-    seat.labels.forEach(l=>l.visible=false);floor.visible=true;scene.background=bg;
+    seat.labels.forEach(l=>l.visible=false);if(glbModel)for(const [mesh,mat] of originalMaterials)mesh.material=mat;floor.visible=true;scene.background=bg;
     renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);
   }
-  return {reset,focus,controls,camera,seat,shots};
+  return {reset,focus,controls,camera,seat,shots,setFeatureHighlight};
 }
 
 const list=$('#feature-list'), spots=$('#hotspots'), studies=$('#studies');
@@ -152,30 +197,20 @@ features.forEach((f,i)=>{
   const b=document.createElement('button');b.className='hotspot';b.textContent=pad(i);b.setAttribute('aria-label',f.name);
   b.onclick=()=>select(i,true);spots.append(b);
   const article=document.createElement('article');article.className='study reveal';
-  article.innerHTML='<div class="study-image"><img data-shot="'+i+'" loading="lazy" decoding="async" alt="3D detail of '+f.name+'"></div><div class="study-copy"><span class="study-number">FEATURE / '+pad(i)+'</span><h3>'+f.headline+'</h3><p>'+f.text+'</p></div>';
+  article.innerHTML='<div class="study-image"><img data-shot="'+i+'" loading="lazy" decoding="async" alt="Koltuk bütünü içinde yeşil renkle vurgulanan bölüm: '+f.name+'"></div><div class="study-copy"><span class="study-number">ÖZELLİK / '+pad(i)+'</span><h3>'+f.name+'</h3><p>'+f.text+'</p></div>';
   studies.append(article);
 });
 function select(i,focus=false){
   selected=i;
   const storyLabel=$('#story-progress-label');
-  if(storyLabel)storyLabel.textContent=pad(i)+' / '+pad(features.length-1);
+  if(storyLabel)storyLabel.textContent=pad(i)+' / '+pad(features.length);
   const storyFill=$('#story-progress-fill');
   if(storyFill)storyFill.style.transform='scaleX('+((i+1)/features.length)+')';
   all('.feature-item').forEach((el,j)=>{el.classList.toggle('selected',j===i);el.querySelector('button').setAttribute('aria-pressed',j===i)});
   all('.hotspot').forEach((el,j)=>{el.classList.toggle('selected',j===i);el.setAttribute('aria-pressed',j===i)});
-  if(focus&&detail){detail.focus(i);$('#rotate').setAttribute('aria-pressed','false')}
+  if(focus&&detail){detail.focus(i);detail.setFeatureHighlight(i);$('#rotate').setAttribute('aria-pressed','false')}
 }
 select(0);
-const featureObserver=new IntersectionObserver(entries=>{
-  if(!detail)return;
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      const i=[...list.children].indexOf(entry.target);
-      if(i!==selected)select(i,true);
-    }
-  });
-},{rootMargin:'-38% 0px -38% 0px'});
-[...list.children].forEach(item=>featureObserver.observe(item));
 const hero=makeViewer($('#hero-view'));
 all('[data-shot]').forEach(img=>{img.src='./studies/'+img.dataset.shot+'.svg'});
 new IntersectionObserver((entries,observer)=>{
@@ -193,7 +228,7 @@ function zoomBy(factor){
 }
 $('#zoom').onclick=()=>zoomBy(.8);
 $('#zoom-out').onclick=()=>zoomBy(1.25);
-$('#fold').onclick=()=>{folded=!folded;$('#fold').setAttribute('aria-pressed',folded);$('#fold').textContent=folded?'Unfold table':'Fold table';detail?.controls.dispatchEvent({type:'change'})};
+$('#fold').onclick=()=>{folded=!folded;$('#fold').setAttribute('aria-pressed',folded);$('#fold').textContent=folded?'Masayı aç':'Masayı katla';detail?.controls.dispatchEvent({type:'change'})};
 $('#labels').onclick=()=>{showLabels=!showLabels;$('#labels').setAttribute('aria-pressed',showLabels);detail?.seat.labels.forEach(l=>l.visible=showLabels);detail?.controls.dispatchEvent({type:'change'})};
 const menu=$('.menu');menu.onclick=()=>{const open=$('#nav').classList.toggle('open');menu.setAttribute('aria-expanded',open)};
 all('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');menu.setAttribute('aria-expanded','false')});
@@ -208,3 +243,5 @@ function progress(){
   $('.progress').style.width=(max>0?scrollY/max*100:0)+'%';
 }
 addEventListener('scroll',progress,{passive:true});progress();
+
+

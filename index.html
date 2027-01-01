@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090a">
-  <title>Forma Transit — Rethink the Journey</title>
-  <meta name="description" content="A multifunctional bus seat concept, explored through its physical prototype and interactive 3D model.">
+  <title>Forma Transit — Yolculuğu yeniden düşün</title>
+  <meta name="description" content="Gerçek prototipi ve etkileşimli 3B modeliyle çok işlevli otobüs koltuğu konseptini keşfedin.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,99 +14,103 @@
 </head>
 <body>
 <header class="header">
-  <a class="brand" href="#home" aria-label="Forma Transit home"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 35 18 5h20l-4 8H22l-4 8h15l-4 8H14l-3 6z" fill="currentColor"/></svg><span>FORMA<span class="brand-sub">TRANSIT SYSTEMS</span></span></a>
-  <nav id="nav" aria-label="Main navigation">
-    <a href="#problem">The problem</a><a href="#design">The design</a><a href="#explore">Explore</a><a href="#features">Features</a><a href="#prototype">Prototype</a><a href="#vision">Vision</a>
+  <a class="brand" href="#home" aria-label="Forma Transit ana sayfa"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 35 18 5h20l-4 8H22l-4 8h15l-4 8H14l-3 6z" fill="currentColor"/></svg><span>FORMA<span class="brand-sub">ULAŞIM SİSTEMLERİ</span></span></a>
+  <nav id="nav" aria-label="Ana gezinme">
+    <a href="#problem">İhtiyaç</a><a href="#design">Tasarım</a><a href="#explore">Keşfet</a><a href="#features">Özellikler</a><a href="#prototype">Prototip</a><a href="#vision">Vizyon</a>
   </nav>
-  <button class="menu" aria-expanded="false" aria-controls="nav">Menu <span>＋</span></button>
-  <div class="header-index">PRODUCT STUDY <b> / 001</b></div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menü <span>＋</span></button>
+  <div class="header-index">ÜRÜN İNCELEMESİ <b> / 001</b></div>
 </header>
 <main>
   <section class="hero dark" id="home">
     <div class="hero-atmosphere" aria-hidden="true"></div>
-    <div class="hero-meta" aria-hidden="true"><span>DESIGN STUDY <b>— 2027</b></span><span>PASSENGER SEATING / 001</span></div>
+    <div class="hero-meta" aria-hidden="true"><span>TASARIM İNCELEMESİ <b>— 2027</b></span><span>YOLCU KOLTUĞU / 001</span></div>
     <div class="hero-copy">
-      <div class="eyebrow">A NEW WAY TO TRAVEL</div>
-      <h1>RETHINK<br><em>THE JOURNEY.</em></h1>
-      <p>An innovative multifunctional seating concept designed to improve everyday bus journeys.</p>
-      <a class="pill" href="#explore">Explore the seat <span>↗</span></a>
+      <div class="eyebrow">YOLCULUĞA YENİ BİR BAKIŞ</div>
+      <h1>YOLCULUĞU<br><em>YENİDEN DÜŞÜN.</em></h1>
+      <p>Otobüs yolculuklarını daha konforlu ve işlevsel kılmak için tasarlanan çok amaçlı koltuk konsepti.</p>
+      <a class="pill" href="#explore">Koltuğu keşfet <span>↗</span></a>
     </div>
     <div class="hero-stage">
       <div class="stage-number" aria-hidden="true">FORMA / 001</div>
-      <div class="viewer" id="hero-view" aria-label="Interactive 3D seat model"></div>
-      <div class="stage-caption"><span>CARDBOARD / CRAFT MATERIALS</span><span>DRAG TO ROTATE ↔</span></div>
-      <p class="webgl-message" hidden>3D view unavailable on this device. See the prototype details below.</p>
+      <div class="viewer" id="hero-view" aria-label="Etkileşimli 3B koltuk modeli"></div>
+      <div class="stage-caption"><span>KARTON / EL İŞİ MALZEMELERİ</span><span>DÖNDÜRMEK İÇİN SÜRÜKLEYİN ↔</span></div>
+      <p class="webgl-message" hidden>Bu cihazda 3B görünüm açılamadı. Prototip ayrıntılarını aşağıda inceleyebilirsiniz.</p>
     </div>
     <div class="hero-bottom">
-      <a href="#problem"><span class="scroll-line"></span> SCROLL TO DISCOVER</a>
-      <dl class="hero-specs"><div><dt>01</dt><dd>SEAT CONCEPT</dd></div><div><dt>06</dt><dd>DESIGN DETAILS</dd></div><div><dt>CARDBOARD</dt><dd>PHYSICAL STUDY</dd></div></dl>
-      <span>FORMA TRANSIT / PRODUCT STUDY</span>
+      <a href="#problem"><span class="scroll-line"></span> KEŞFETMEK İÇİN KAYDIRIN</a>
+      <dl class="hero-specs"><div><dt>01</dt><dd>KOLTUK KONSEPTİ</dd></div><div><dt>06</dt><dd>TASARIM ÖZELLİĞİ</dd></div><div><dt>KARTON</dt><dd>FİZİKSEL PROTOTİP</dd></div></dl>
+      <span>FORMA TRANSIT / ÜRÜN İNCELEMESİ</span>
     </div>
   </section>
   <section class="problem light section" id="problem">
-    <div class="section-tag"><span>01 / THE PROBLEM</span><span>PASSENGER EXPERIENCE</span></div>
-    <div class="problem-grid"><h2 class="reveal">THE JOURNEY<br>SHOULD FEEL<br><em>BETTER.</em></h2>
-      <div class="problem-list reveal"><p>Every journey asks more of a seat than simply providing a place to sit.</p>
-      <div><b>01</b><span>Comfort over long distances</span></div><div><b>02</b><span>Limited personal storage</span></div><div><b>03</b><span>Eating and using a phone on the move</span></div><div><b>04</b><span>Access to charging and practical amenities</span></div></div>
+    <div class="section-tag"><span>01 / İHTİYAÇ</span><span>YOLCU DENEYİMİ</span></div>
+    <div class="problem-grid"><h2 class="reveal">YOLCULUK<br><em>DAHA İYİ</em><br>HİSSETTİRMELİ.</h2>
+      <div class="problem-list reveal"><p>Her yolculukta koltuktan yalnızca oturacak bir yer olmanın ötesinde beklentiler vardır.</p>
+      <div><b>01</b><span>Uzun yolculuklarda konfor</span></div><div><b>02</b><span>Kişisel eşya alanının kısıtlı olması</span></div><div><b>03</b><span>Yolculuk sırasında yemek yemek ve telefonu kullanmak</span></div><div><b>04</b><span>Şarj ve günlük ihtiyaçlara kolay erişim</span></div></div>
     </div>
   </section>
   <section class="design dark section" id="design">
-    <div class="section-tag"><span>02 / THE DESIGN</span><span>CONCEPT REVEAL</span></div>
-    <div class="design-intro reveal"><h2>ONE SEAT.<br><em>MORE POSSIBILITIES.</em></h2><p>A single seating concept brings comfort, a folding surface, personal storage and charging ideas together.</p></div>
-    <div class="wide-visual"><img data-shot="full" loading="lazy" decoding="async" alt="Three-dimensional view of the cardboard seating concept"><span>FIG. 02 / COMPLETE CONCEPT</span></div>
+    <div class="section-tag"><span>02 / TASARIM</span><span>KONSEPTİN ORTAYA ÇIKIŞI</span></div>
+    <div class="design-intro reveal"><h2>TEK KOLTUK.<br><em>DAHA FAZLA OLANAK.</em></h2><p>Bu koltuk konsepti; konforu, katlanır masayı, kişisel eşya alanını ve şarj fikrini bir araya getiriyor.</p></div>
+    <div class="wide-visual"><img data-shot="full" loading="lazy" decoding="async" alt="Karton otobüs koltuğu konseptinin üç boyutlu görünümü"><span>ŞEKİL 02 / TAM KONSEPT</span></div>
   </section>
   <section class="explore light section" id="explore">
-    <div class="section-tag"><span>03 / PRODUCT EXPLORER</span><span>INTERACTIVE STUDY</span></div>
-    <h2 class="reveal">EXPLORE THE <em>DETAILS.</em></h2>
+    <div class="section-tag"><span>03 / ÜRÜNÜ KEŞFET</span><span>ETKİLEŞİMLİ İNCELEME</span></div>
+    <h2 class="reveal">AYRINTILARI <em>KEŞFET.</em></h2>
     <div class="explorer-layout">
       <div class="explorer-sticky">
-        <div class="explorer-stage"><div class="stage-grid"></div><div id="detail-view" class="viewer" aria-label="Interactive detailed 3D seat model"></div><div id="hotspots"></div></div>
-        <div class="story-progress" aria-label="Feature story progress"><span id="story-progress-fill"></span><b id="story-progress-label">01 / 06</b></div>
-        <div class="controls" aria-label="3D model controls">
-          <button id="reset">Reset view</button><button id="rotate" aria-pressed="false">Auto rotate</button><button id="zoom">Zoom +</button><button id="zoom-out">Zoom −</button><button id="fold" aria-pressed="false">Fold table</button><button id="labels" aria-pressed="false">Labels</button>
-        </div><p class="hint">Drag to rotate · Select a numbered point to inspect</p>
+        <div class="explorer-stage"><div class="stage-grid"></div><div id="detail-view" class="viewer" aria-label="Etkileşimli, ayrıntılı 3B koltuk modeli"></div><svg class="callout-lines" id="callout-lines" aria-hidden="true"></svg><div id="hotspots"></div><div class="callout-label" id="callout-label" aria-live="polite"></div></div>
+        <div class="story-progress" aria-label="Özellik anlatımının ilerlemesi"><span id="story-progress-fill"></span><b id="story-progress-label">01 / 06</b></div>
+        <div class="controls" aria-label="3B model denetimleri">
+          <button id="reset">Görünümü sıfırla</button><button id="rotate" aria-pressed="false">Kendiliğinden döndür</button><button id="zoom">Yakınlaştır +</button><button id="zoom-out">Uzaklaştır −</button><button id="fold" aria-pressed="false">Masayı katla</button><button id="labels" aria-pressed="false">Etiketler</button>
+        </div><p class="hint">Döndürmek için sürükleyin · İncelemek için numaralı noktayı seçin</p>
       </div>
       <div class="feature-list" id="feature-list"></div>
     </div>
   </section>
   <section class="showcase dark section" id="features">
-    <div class="section-tag"><span>04 / FEATURE STUDIES</span><span>DETAIL BY DETAIL</span></div>
-    <h2 class="reveal">FORM FOLLOWS <em>NEED.</em></h2>
+    <div class="section-tag"><span>04 / ÖZELLİK İNCELEMELERİ</span><span>AYRINTI AYRINTI</span></div>
+    <h2 class="reveal">BİÇİM, <em>İHTİYAÇTAN</em><br>DOĞAR.</h2>
     <div id="studies"></div>
   </section>
   <section class="details light section" id="everyday">
-    <div class="section-tag"><span>05 / EVERYDAY UTILITY</span><span>THREE DESIGN DETAILS</span></div>
-    <div class="detail-heading reveal"><h2>THE SMALL<br><em>DETAILS.</em></h2><p>Three practical ideas shaped around the moments that make up a journey.</p></div>
+    <div class="section-tag"><span>05 / GÜNLÜK KULLANIM</span><span>ÜÇ TASARIM AYRINTISI</span></div>
+    <div class="detail-heading reveal"><h2>KÜÇÜK<br><em>AYRINTILAR.</em></h2><p>Yolculuğun farklı anlarını kolaylaştırmak için geliştirilen üç işlevsel fikir.</p></div>
     <article class="detail-spread reveal">
-      <div class="detail-art"><img data-shot="3" alt="Close-up illustration of the string storage pocket"><span>DETAIL / 01</span></div>
-      <div class="detail-text"><span class="small-label">01 / PERSONAL STORAGE</span><h3>EVERYTHING<br>IN ITS PLACE.</h3><p>The flexible front pocket keeps small belongings close and helps reduce clutter around the seat.</p></div>
+      <div class="detail-art"><img data-shot="3" alt="İpli eşya cebinin yakın görünümü"><span>AYRINTI / 01</span></div>
+      <div class="detail-text"><span class="small-label">01 / KİŞİSEL EŞYA ALANI</span><h3>HER ŞEY<br>YERLİ YERİNDE.</h3><p>Esnek ön cep, küçük eşyaları elinizin altında tutar ve koltuk çevresindeki dağınıklığı azaltmaya yardımcı olur.</p></div>
     </article>
     <article class="detail-spread reverse reveal">
-      <div class="detail-art"><img data-shot="1" alt="Close-up illustration of the folding stick table"><span>DETAIL / 02</span></div>
-      <div class="detail-text"><span class="small-label">02 / FOLDING SURFACE</span><h3>SMALL DETAIL.<br>BIG DIFFERENCE.</h3><p>The side-mounted stick table offers a surface for a snack, a phone or simple activities. Its folding motion frees up space when it is stowed.</p></div>
+      <div class="detail-art"><img data-shot="1" alt="Katlanır çubuk masanın yakın görünümü"><span>AYRINTI / 02</span></div>
+      <div class="detail-text"><span class="small-label">02 / KATLANIR MASA</span><h3>KÜÇÜK BİR AYRINTI.<br>BÜYÜK FARK.</h3><p>Yana monte edilen çubuk masa; atıştırmalık, telefon veya küçük etkinlikler için alan sunar. Katlandığında yan tarafı boşaltır.</p></div>
     </article>
     <article class="detail-spread reveal">
-      <div class="detail-art"><img data-shot="2" alt="Close-up illustration of the USB and electrical panel concept"><span>DETAIL / 03</span></div>
-      <div class="detail-text"><span class="small-label">03 / CHARGING CONCEPT</span><h3>POWER FOR<br>THE JOURNEY.</h3><p>The marked USB and outlet panel communicates a charging concept. A working electrical system would need appropriate engineering and testing.</p></div>
+      <div class="detail-art"><img data-shot="2" alt="USB ve elektrik paneli konseptinin yakın görünümü"><span>AYRINTI / 03</span></div>
+      <div class="detail-text"><span class="small-label">03 / ŞARJ KONSEPTİ</span><h3>YOLCULUKTA<br>ENERJİNİZ BİTMESİN.</h3><p>İşaretli USB ve priz paneli bir şarj fikrini gösterir. Çalışır bir elektrik sistemi için mühendislik çalışması ve testler gerekir.</p></div>
     </article>
   </section>
   <section class="philosophy light section" id="philosophy">
-    <div class="section-tag"><span>06 / DESIGN PHILOSOPHY</span><span>HUMAN-CENTRED</span></div>
-    <div class="philosophy-layout reveal"><h2>DESIGNED<br>AROUND <em>PEOPLE.</em></h2><div><p>Comfort, practicality and space efficiency guide the design. Each element aims to make everyday passenger activities easier within a shared transport interior.</p><div class="principles">COMFORT / PRACTICALITY / MULTIFUNCTIONALITY</div></div></div>
+    <div class="section-tag"><span>06 / TASARIM YAKLAŞIMI</span><span>İNSAN ODAKLI</span></div>
+    <div class="philosophy-layout reveal"><h2>İNSANLAR<br>İÇİN <em>TASARLANDI.</em></h2><div><p>Tasarımın odağında konfor, işlevsellik ve alanı verimli kullanmak var. Her ayrıntı, toplu taşıma yolculuklarını kolaylaştırmayı amaçlıyor.</p><div class="principles">KONFOR / İŞLEVSELLİK / ÇOK AMAÇLILIK</div></div></div>
   </section>
   <section class="prototype dark section" id="prototype">
-    <div class="section-tag"><span>07 / PROTOTYPE</span><span>PHYSICAL STUDY</span></div>
-    <div class="prototype-layout"><div class="reveal"><h2>FROM IDEA<br>TO <em>PROTOTYPE.</em></h2><p>The concept was developed as a physical cardboard and craft-material model. The digital study preserves its colorful construction and visible feature labels.</p><span class="small-label">MATERIAL STUDY / CARDBOARD · STICKS · STRAW · STRING</span></div>
-    <div class="prototype-image"><img data-shot="prototype" alt="Digital representation of the supplied physical prototype"><span>FIG. 03 / DIGITAL PROTOTYPE STUDY</span></div></div>
+    <div class="section-tag"><span>07 / PROTOTİP</span><span>FİZİKSEL İNCELEME</span></div>
+    <div class="prototype-layout"><div class="reveal"><h2>FİKİRDEN<br><em>PROTOTİPE.</em></h2><p>Konsept; karton ve el işi malzemeleriyle fiziksel bir model olarak geliştirildi. Dijital incelemede modelin renkli yapısı ve görünür özellik etiketleri korunuyor.</p><span class="small-label">MALZEME İNCELEMESİ / KARTON · ÇUBUK · PİPET · İP</span></div>
+    <div class="prototype-image"><img data-shot="prototype" alt="Fiziksel prototipin dijital gösterimi"><span>ŞEKİL 03 / DİJİTAL PROTOTİP İNCELEMESİ</span></div></div>
   </section>
   <section class="vision light section" id="vision">
-    <div class="section-tag"><span>08 / FUTURE VISION</span><span>DEVELOPMENT DIRECTIONS</span></div>
-    <h2 class="reveal">THE NEXT GENERATION<br>OF <em>JOURNEYS.</em></h2>
-    <p>Potential directions for future development of the concept.</p>
-    <div class="vision-grid"><div><b>01</b><h3>Materials</h3><p>Explore more refined, durable construction materials.</p></div><div><b>02</b><h3>Comfort</h3><p>Refine the seating geometry and head support.</p></div><div><b>03</b><h3>Integration</h3><p>Develop and test charging, storage and air circulation concepts for transport interiors.</p></div></div>
+    <div class="section-tag"><span>08 / GELECEK VİZYONU</span><span>GELİŞTİRME YÖNLERİ</span></div>
+    <h2 class="reveal">YOLCULUĞUN<br><em>GELECEĞİ.</em></h2>
+    <p>Konseptin gelecekte geliştirilebileceği alanlar.</p>
+    <div class="vision-grid"><div><b>01</b><h3>Malzemeler</h3><p>Daha dayanıklı ve nitelikli yapım malzemeleri araştırılabilir.</p></div><div><b>02</b><h3>Konfor</h3><p>Koltuk biçimi ve baş desteği geliştirilebilir.</p></div><div><b>03</b><h3>Bütünleşme</h3><p>Toplu taşıma araçları için şarj, eşya saklama ve hava dolaşımı fikirleri geliştirilebilir ve test edilebilir.</p></div></div>
   </section>
-  <footer class="footer dark section"><div class="section-tag"><span>FORMA TRANSIT SYSTEMS</span><span>END OF STUDY / 001</span></div><h2>BETTER JOURNEYS<br>START WITH <em>BETTER DESIGN.</em></h2><a class="pill" href="#home">Back to top <span>↑</span></a></footer>
+  <footer class="footer dark section"><div class="section-tag"><span>FORMA TRANSIT ULAŞIM SİSTEMLERİ</span><span>İNCELEMENİN SONU / 001</span></div><h2>DAHA İYİ YOLCULUKLAR<br><em>İYİ TASARIMLA</em> BAŞLAR.</h2><a class="pill" href="#home">Başa dön <span>↑</span></a></footer>
 </main>
   <div class="progress" aria-hidden="true"></div>
 <script type="module" src="./app.js"></script>
 </body></html>
+
+
+
+
