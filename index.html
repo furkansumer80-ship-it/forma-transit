@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191918">
+  <meta name="theme-color" content="#08090a">
   <title>Forma Transit — Rethink the Journey</title>
+  <meta name="description" content="A multifunctional bus seat concept, explored through its physical prototype and interactive 3D model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -12,26 +16,32 @@
 <header class="header">
   <a class="brand" href="#home" aria-label="Forma Transit home"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 35 18 5h20l-4 8H22l-4 8h15l-4 8H14l-3 6z" fill="currentColor"/></svg><span>FORMA<span class="brand-sub">TRANSIT SYSTEMS</span></span></a>
   <nav id="nav" aria-label="Main navigation">
-    <a href="#problem">The problem</a><a href="#design">The design</a><a href="#explore">Explore</a><a href="#prototype">Prototype</a><a href="#vision">Vision</a>
+    <a href="#problem">The problem</a><a href="#design">The design</a><a href="#explore">Explore</a><a href="#features">Features</a><a href="#prototype">Prototype</a><a href="#vision">Vision</a>
   </nav>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu <span>＋</span></button>
   <div class="header-index">PRODUCT STUDY <b> / 001</b></div>
 </header>
 <main>
   <section class="hero dark" id="home">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-meta" aria-hidden="true"><span>DESIGN STUDY <b>— 2027</b></span><span>PASSENGER SEATING / 001</span></div>
     <div class="hero-copy">
-      <div class="eyebrow"><i></i> TRANSPORTATION DESIGN / 001</div>
-      <h1>RETHINK<br>THE <em>JOURNEY.</em></h1>
+      <div class="eyebrow">A NEW WAY TO TRAVEL</div>
+      <h1>RETHINK<br><em>THE JOURNEY.</em></h1>
       <p>An innovative multifunctional seating concept designed to improve everyday bus journeys.</p>
       <a class="pill" href="#explore">Explore the seat <span>↗</span></a>
     </div>
     <div class="hero-stage">
-      <div class="stage-grid"></div><div class="stage-number" aria-hidden="true">01</div>
+      <div class="stage-number" aria-hidden="true">FORMA / 001</div>
       <div class="viewer" id="hero-view" aria-label="Interactive 3D seat model"></div>
-      <div class="stage-caption"><span>FIG. 01 / SEATING CONCEPT</span><span>DRAG TO ROTATE ↔</span></div>
+      <div class="stage-caption"><span>CARDBOARD / CRAFT MATERIALS</span><span>DRAG TO ROTATE ↔</span></div>
       <p class="webgl-message" hidden>3D view unavailable on this device. See the prototype details below.</p>
     </div>
-    <div class="hero-bottom"><a href="#problem"><span class="scroll-line"></span> SCROLL TO DISCOVER</a><span>INDUSTRIAL DESIGN / PRODUCT EXPERIENCE</span></div>
+    <div class="hero-bottom">
+      <a href="#problem"><span class="scroll-line"></span> SCROLL TO DISCOVER</a>
+      <dl class="hero-specs"><div><dt>01</dt><dd>SEAT CONCEPT</dd></div><div><dt>06</dt><dd>DESIGN DETAILS</dd></div><div><dt>CARDBOARD</dt><dd>PHYSICAL STUDY</dd></div></dl>
+      <span>FORMA TRANSIT / PRODUCT STUDY</span>
+    </div>
   </section>
   <section class="problem light section" id="problem">
     <div class="section-tag"><span>01 / THE PROBLEM</span><span>PASSENGER EXPERIENCE</span></div>
@@ -43,7 +53,7 @@
   <section class="design dark section" id="design">
     <div class="section-tag"><span>02 / THE DESIGN</span><span>CONCEPT REVEAL</span></div>
     <div class="design-intro reveal"><h2>ONE SEAT.<br><em>MORE POSSIBILITIES.</em></h2><p>A single seating concept brings comfort, a folding surface, personal storage and charging ideas together.</p></div>
-    <div class="wide-visual"><img data-shot="full" alt="Three-dimensional view of the cardboard seating concept"><span>FIG. 02 / COMPLETE CONCEPT</span></div>
+    <div class="wide-visual"><img data-shot="full" loading="lazy" decoding="async" alt="Three-dimensional view of the cardboard seating concept"><span>FIG. 02 / COMPLETE CONCEPT</span></div>
   </section>
   <section class="explore light section" id="explore">
     <div class="section-tag"><span>03 / PRODUCT EXPLORER</span><span>INTERACTIVE STUDY</span></div>
@@ -51,6 +61,7 @@
     <div class="explorer-layout">
       <div class="explorer-sticky">
         <div class="explorer-stage"><div class="stage-grid"></div><div id="detail-view" class="viewer" aria-label="Interactive detailed 3D seat model"></div><div id="hotspots"></div></div>
+        <div class="story-progress" aria-label="Feature story progress"><span id="story-progress-fill"></span><b id="story-progress-label">01 / 06</b></div>
         <div class="controls" aria-label="3D model controls">
           <button id="reset">Reset view</button><button id="rotate" aria-pressed="false">Auto rotate</button><button id="zoom">Zoom +</button><button id="zoom-out">Zoom −</button><button id="fold" aria-pressed="false">Fold table</button><button id="labels" aria-pressed="false">Labels</button>
         </div><p class="hint">Drag to rotate · Select a numbered point to inspect</p>
@@ -96,6 +107,6 @@
   </section>
   <footer class="footer dark section"><div class="section-tag"><span>FORMA TRANSIT SYSTEMS</span><span>END OF STUDY / 001</span></div><h2>BETTER JOURNEYS<br>START WITH <em>BETTER DESIGN.</em></h2><a class="pill" href="#home">Back to top <span>↑</span></a></footer>
 </main>
-<div class="progress" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
 <script type="module" src="./app.js"></script>
 </body></html>
