@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191918">
+  <title>Forma Transit — Rethink the Journey</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home" aria-label="Forma Transit home"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 35 18 5h20l-4 8H22l-4 8h15l-4 8H14l-3 6z" fill="currentColor"/></svg><span>FORMA<span class="brand-sub">TRANSIT SYSTEMS</span></span></a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#problem">The problem</a><a href="#design">The design</a><a href="#explore">Explore</a><a href="#prototype">Prototype</a><a href="#vision">Vision</a>
+  </nav>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu <span>＋</span></button>
+  <div class="header-index">PRODUCT STUDY <b> / 001</b></div>
+</header>
+<main>
+  <section class="hero dark" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> TRANSPORTATION DESIGN / 001</div>
+      <h1>RETHINK<br>THE <em>JOURNEY.</em></h1>
+      <p>An innovative multifunctional seating concept designed to improve everyday bus journeys.</p>
+      <a class="pill" href="#explore">Explore the seat <span>↗</span></a>
+    </div>
+    <div class="hero-stage">
+      <div class="stage-grid"></div><div class="stage-number" aria-hidden="true">01</div>
+      <div class="viewer" id="hero-view" aria-label="Interactive 3D seat model"></div>
+      <div class="stage-caption"><span>FIG. 01 / SEATING CONCEPT</span><span>DRAG TO ROTATE ↔</span></div>
+      <p class="webgl-message" hidden>3D view unavailable on this device. See the prototype details below.</p>
+    </div>
+    <div class="hero-bottom"><a href="#problem"><span class="scroll-line"></span> SCROLL TO DISCOVER</a><span>INDUSTRIAL DESIGN / PRODUCT EXPERIENCE</span></div>
+  </section>
+  <section class="problem light section" id="problem">
+    <div class="section-tag"><span>01 / THE PROBLEM</span><span>PASSENGER EXPERIENCE</span></div>
+    <div class="problem-grid"><h2 class="reveal">THE JOURNEY<br>SHOULD FEEL<br><em>BETTER.</em></h2>
+      <div class="problem-list reveal"><p>Every journey asks more of a seat than simply providing a place to sit.</p>
+      <div><b>01</b><span>Comfort over long distances</span></div><div><b>02</b><span>Limited personal storage</span></div><div><b>03</b><span>Eating and using a phone on the move</span></div><div><b>04</b><span>Access to charging and practical amenities</span></div></div>
+    </div>
+  </section>
+  <section class="design dark section" id="design">
+    <div class="section-tag"><span>02 / THE DESIGN</span><span>CONCEPT REVEAL</span></div>
+    <div class="design-intro reveal"><h2>ONE SEAT.<br><em>MORE POSSIBILITIES.</em></h2><p>A single seating concept brings comfort, a folding surface, personal storage and charging ideas together.</p></div>
+    <div class="wide-visual"><img data-shot="full" alt="Three-dimensional view of the cardboard seating concept"><span>FIG. 02 / COMPLETE CONCEPT</span></div>
+  </section>
+  <section class="explore light section" id="explore">
+    <div class="section-tag"><span>03 / PRODUCT EXPLORER</span><span>INTERACTIVE STUDY</span></div>
+    <h2 class="reveal">EXPLORE THE <em>DETAILS.</em></h2>
+    <div class="explorer-layout">
+      <div class="explorer-sticky">
+        <div class="explorer-stage"><div class="stage-grid"></div><div id="detail-view" class="viewer" aria-label="Interactive detailed 3D seat model"></div><div id="hotspots"></div></div>
+        <div class="controls" aria-label="3D model controls">
+          <button id="reset">Reset view</button><button id="rotate" aria-pressed="false">Auto rotate</button><button id="zoom">Zoom +</button><button id="zoom-out">Zoom −</button><button id="fold" aria-pressed="false">Fold table</button><button id="labels" aria-pressed="false">Labels</button>
+        </div><p class="hint">Drag to rotate · Select a numbered point to inspect</p>
+      </div>
+      <div class="feature-list" id="feature-list"></div>
+    </div>
+  </section>
+  <section class="showcase dark section" id="features">
+    <div class="section-tag"><span>04 / FEATURE STUDIES</span><span>DETAIL BY DETAIL</span></div>
+    <h2 class="reveal">FORM FOLLOWS <em>NEED.</em></h2>
+    <div id="studies"></div>
+  </section>
+  <section class="details light section" id="everyday">
+    <div class="section-tag"><span>05 / EVERYDAY UTILITY</span><span>THREE DESIGN DETAILS</span></div>
+    <div class="detail-heading reveal"><h2>THE SMALL<br><em>DETAILS.</em></h2><p>Three practical ideas shaped around the moments that make up a journey.</p></div>
+    <article class="detail-spread reveal">
+      <div class="detail-art"><img data-shot="3" alt="Close-up illustration of the string storage pocket"><span>DETAIL / 01</span></div>
+      <div class="detail-text"><span class="small-label">01 / PERSONAL STORAGE</span><h3>EVERYTHING<br>IN ITS PLACE.</h3><p>The flexible front pocket keeps small belongings close and helps reduce clutter around the seat.</p></div>
+    </article>
+    <article class="detail-spread reverse reveal">
+      <div class="detail-art"><img data-shot="1" alt="Close-up illustration of the folding stick table"><span>DETAIL / 02</span></div>
+      <div class="detail-text"><span class="small-label">02 / FOLDING SURFACE</span><h3>SMALL DETAIL.<br>BIG DIFFERENCE.</h3><p>The side-mounted stick table offers a surface for a snack, a phone or simple activities. Its folding motion frees up space when it is stowed.</p></div>
+    </article>
+    <article class="detail-spread reveal">
+      <div class="detail-art"><img data-shot="2" alt="Close-up illustration of the USB and electrical panel concept"><span>DETAIL / 03</span></div>
+      <div class="detail-text"><span class="small-label">03 / CHARGING CONCEPT</span><h3>POWER FOR<br>THE JOURNEY.</h3><p>The marked USB and outlet panel communicates a charging concept. A working electrical system would need appropriate engineering and testing.</p></div>
+    </article>
+  </section>
+  <section class="philosophy light section" id="philosophy">
+    <div class="section-tag"><span>06 / DESIGN PHILOSOPHY</span><span>HUMAN-CENTRED</span></div>
+    <div class="philosophy-layout reveal"><h2>DESIGNED<br>AROUND <em>PEOPLE.</em></h2><div><p>Comfort, practicality and space efficiency guide the design. Each element aims to make everyday passenger activities easier within a shared transport interior.</p><div class="principles">COMFORT / PRACTICALITY / MULTIFUNCTIONALITY</div></div></div>
+  </section>
+  <section class="prototype dark section" id="prototype">
+    <div class="section-tag"><span>07 / PROTOTYPE</span><span>PHYSICAL STUDY</span></div>
+    <div class="prototype-layout"><div class="reveal"><h2>FROM IDEA<br>TO <em>PROTOTYPE.</em></h2><p>The concept was developed as a physical cardboard and craft-material model. The digital study preserves its colorful construction and visible feature labels.</p><span class="small-label">MATERIAL STUDY / CARDBOARD · STICKS · STRAW · STRING</span></div>
+    <div class="prototype-image"><img data-shot="prototype" alt="Digital representation of the supplied physical prototype"><span>FIG. 03 / DIGITAL PROTOTYPE STUDY</span></div></div>
+  </section>
+  <section class="vision light section" id="vision">
+    <div class="section-tag"><span>08 / FUTURE VISION</span><span>DEVELOPMENT DIRECTIONS</span></div>
+    <h2 class="reveal">THE NEXT GENERATION<br>OF <em>JOURNEYS.</em></h2>
+    <p>Potential directions for future development of the concept.</p>
+    <div class="vision-grid"><div><b>01</b><h3>Materials</h3><p>Explore more refined, durable construction materials.</p></div><div><b>02</b><h3>Comfort</h3><p>Refine the seating geometry and head support.</p></div><div><b>03</b><h3>Integration</h3><p>Develop and test charging, storage and air circulation concepts for transport interiors.</p></div></div>
+  </section>
+  <footer class="footer dark section"><div class="section-tag"><span>FORMA TRANSIT SYSTEMS</span><span>END OF STUDY / 001</span></div><h2>BETTER JOURNEYS<br>START WITH <em>BETTER DESIGN.</em></h2><a class="pill" href="#home">Back to top <span>↑</span></a></footer>
+</main>
+<div class="progress" aria-hidden="true"></div>
+<script type="module" src="./app.js"></script>
+</body></html>
