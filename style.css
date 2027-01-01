@@ -181,6 +181,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",Arial,sans-serif}
 .header{background:#080b11}
 .header nav a:after{background:#91b8e6}
 .brand svg,.brand-sub,.header-index b{color:#91b8e6}
+.brand{display:flex;align-items:center;flex:0 0 auto;width:clamp(148px,17vw,205px);line-height:0;letter-spacing:0}
+.brand img{display:block;width:100%;height:auto;max-height:62px;object-fit:contain;object-position:left center}
+@media(max-width:900px){.brand{width:clamp(140px,20vw,178px)}}
+@media(max-width:680px){.brand{width:clamp(128px,38vw,164px)}.brand img{max-height:49px}}
 @media(max-width:680px){.detail-spread{padding-top:28px}.prototype-image{min-height:260px}.feature-item button{padding:15px 3px}.feature-item p{padding-left:34px}}
 
 @media(max-width:680px){.hero-stage{position:relative;inset:auto;min-height:0}.hero{overflow:hidden}.explore h2{margin-bottom:30px}}
